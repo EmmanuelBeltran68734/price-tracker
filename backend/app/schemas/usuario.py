@@ -15,7 +15,7 @@ class UsuarioCrear(BaseModel):
 
 
 class UsuarioPublico(BaseModel):
-    """Lo que la API devuelve de un usuario. Nunca inlcuye la contraseña nu su hash de la contraseña."""
+    """Lo que la API devuelve de un usuario. Nunca incluye la contraseña ni su hash."""
 
     # Permite crear este esquema directamente desde un objeto Usuario de SQLAlchemy
     model_config = ConfigDict(from_attributes=True)
