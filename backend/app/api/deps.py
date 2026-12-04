@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import obtener_sesion
 from app.core.seguridad import ACCESO, TokenInvalidoError, leer_token
-from app.models import Usuario
+from app.models import Rol, Usuario
 
 # Lee el encabezado "Authorization: Bearer <token>" y le dice a /docs dónde se hace login
 esquema_oauth2 = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -37,3 +37,16 @@ def obtener_usuario_actual(
 
 
 UsuarioActual = Annotated[Usuario, Depends(obtener_usuario_actual)]
+
+
+def obtener_admin(usuario: UsuarioActual) -> Usuario:
+    """Deja pasar solo a los administradores. Los demás reciben 403."""
+    if usuario.rol != Rol.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo un administrador puede hacer esto",
+        )
+    return usuario
+
+
+AdminActual = Annotated[Usuario, Depends(obtener_admin)]

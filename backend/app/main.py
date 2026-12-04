@@ -2,7 +2,7 @@
 
 from fastapi import FastAPI
 
-from app.api import auth, usuarios
+from app.api import admin, auth, usuarios
 
 app = FastAPI(
     title="Price Tracker API",
@@ -12,6 +12,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(usuarios.router)
+app.include_router(admin.router)
 
 
 @app.get("/salud", tags=["sistema"])
